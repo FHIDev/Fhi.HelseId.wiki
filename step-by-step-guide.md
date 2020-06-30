@@ -65,7 +65,9 @@ public class Whitelistkonfigurasjon
     "Passord": "your_hpr_password"
   },
   "MyHelseIdkonfigurasjon": {
+    "AuthUse": "true",
     "UseHprNumber":  "true",
+    "UseHttps": "true",
     "Authority": "https://helseid-sts.test.nhn.no/",
     "ClientId": "your_client_id",
     "ClientSecret": "your_client_secret",
@@ -91,16 +93,34 @@ public class Whitelistkonfigurasjon
 
 ```
 
-The MyHelseIdkonfigurasjon can be expanded with settings of the following other properties, which have their defaults in the component.  They can be overridden in the configuration's json file.
+The MyHelseIdkonfigurasjon can be expanded with e.g. more scopes. There are a set of [built-in required scopes](https://github.com/folkehelseinstituttet/fhi.helseid/blob/7e67dc39b942d294d407907b323544789a4eec50/Fhi.HelseId/Web/HelseIdWebKonfigurasjon.cs#L64), and you can add more.   
 
 
-
-
-### Get the configurations in the Startup constructor
+### **Get the configurations in the Startup constructor**
 
 ``` csharp
+    private readonly IConfigurationSection helseIdkonfigurasjonSeksjon;
+    private readonly IConfigurationSection redirectPagesKonfigurasjonSeksjon;
+    private readonly IConfigurationSection hprKonfigurasjonSeksjon;
+    private readonly Whitelist whitelist;
+
+    private readonly MyHelseIdkonfigurasjon helseIdKonfigurasjon;
+
+
  public StartupWebApi(IConfiguration configuration)
     {
+       helseIdkonfigurasjonSeksjon = Configuration.GetSection(nameof(MyHelseIdkonfigurasjon));
+            helseIdKonfigurasjon = helseIdkonfigurasjonSeksjon.Get<MyHelseIdkonfigurasjon>(); 
+
+        redirectPagesKonfigurasjonSeksjon = Configuration.GetSection(nameof(RedirectPagesKonfigurasjon));
+
+        hprKonfigurasjonSeksjon = Configuration.GetSection(nameof(HprKonfigurasjon));
+
+        whitelist = Configuration.GetSection(nameof(Whitelistkonfigurasjon)).Get<Whitelistkonfigurasjon>().Whitelist;
+    }
 
 
 ```
+
+### **Set up ConfigureServices**
+
