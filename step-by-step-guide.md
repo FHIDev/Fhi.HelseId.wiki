@@ -9,6 +9,8 @@ Fhi.HelseId has a built-in abstract configuration class, which contains the requ
 For dependency injection of this class, it is wise to also add an interface for it.
 
 ``` csharp
+using Fhi.HelseId.Web;
+
  public interface IMyHelseIdkonfigurasjon : IHelseIdWebKonfigurasjon
     {
 
@@ -122,5 +124,129 @@ The MyHelseIdkonfigurasjon can be expanded with e.g. more scopes. There are a se
 
 ```
 
-### **Set up ConfigureServices**
+### **Set up ConfigureServices method for Web Backend** 
 
+In the examples below, we have mapped the configuration settings for UseAuth and UseHttps into corresponding class properties. 
+
+```csharp
+public void ConfigureServices(IServiceCollection services)
+    {
+        ......
+        services.AddHttpContextAccessor();
+        .....
+        services.Configure<MyHelseIdkonfigurasjon>(helseIdkonfigurasjonSeksjon);
+        services.Configure<RedirectPagesKonfigurasjon>(redirectPagesKonfigurasjonSeksjon);
+        services.Configure<HprKonfigurasjon>(hprKonfigurasjonSeksjon);
+        .......
+        services.AddSingleton<IWhitelist>(whitelist);
+        services.AddScoped<IGodkjenteHprKategoriListe, MyGodkjenninger>();
+        .......
+        if (UseAuth)
+            {
+                var result = services.AddHelseIdWebAuthentication(helseIdKonfigurasjon, redirectPagesKonfigurasjon, hprKonfigurasjon, whitelist);
+                Log.Verbose("Startup: Policy: {PolicyName}", result.PolicyName);
+            }
+            else
+            {
+                Log.Verbose("Startup: Auth avskrudd");
+                services.AddControllers();
+            }
+    }
+
+```
+
+### **Set up Configure method for Web Backend**
+
+```csharp
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        {
+            app.UseCors(builder => builder
+                .AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+            );
+
+            if (env.IsDevelopment())
+            ......
+
+            app.UseRouting();
+            if (UseAuth)
+            {
+                app.UseAuthentication();
+                app.UseAuthorization();
+            }
+            ......
+            app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
+            ......
+            app.UseHelseIdProtectedPaths(helseIdKonfigurasjon,   redirectPagesKonfigurasjon,
+                new List<PathString> { StaticFile.AssetsFavicon, StaticFile.StaticCss });
+
+            app.UseFileServer();
+            
+            if (UseAuth && helseIdKonfigurasjon.UseHttps)
+                app.UseHttpsRedirection();
+
+```
+
+
+## Adding the Fhi.HelseId component to your Web API
+
+### **Add your own configuration class**
+
+```csharp
+using Fhi.HelseId.Api;
+
+public class MyAPIHelseIdkonfigurasjon : HelseIdApiKonfigurasjon
+    {
+        
+    }
+```
+Then load the config section in the Startup class constructor same way as with the Web backend. We call this `configAuth` coming from `configAuthSection`, bot private fields in the class.
+
+### **Set up ConfigureServices method for Web API** 
+
+```csharp
+ public void ConfigureServices(IServiceCollection services)
+        {
+            services.ConfigureHelseIdApiAuthentication(configAuth, configAuthSection);
+            
+            ConfigureHttpClient(services);
+           
+            services.AddOptions();
+            
+            services.Configure<MyAPIHelseIdkonfigurasjon>(Configuration.GetSection(nameof(MyAPIHelseIdkonfigurasjon)));
+            
+            if (UseAuth)
+                services.SetupHelseIdAuthorizationControllers(configAuth);
+            else 
+                services.AddControllers();
+        }
+```
+
+### **Set up Configure method for Web Backend**
+
+```csharp
+ public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IServiceProvider provider)
+        {
+            ValidateOptions(provider);
+
+            if (env.IsDevelopment())
+            ......
+            
+            if (UseAuth && UseHttps)
+                app.UseHttpsRedirection();
+            
+            app.UseRouting();
+
+            if (UseAuth)
+                app.UseAuthentication();
+            
+            app.UseAuthorization();
+
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllers();
+            });
+        }
+
+```
