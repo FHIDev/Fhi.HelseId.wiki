@@ -4,7 +4,7 @@
 
 The Fhi.HelseId component give full integration to NHN HelseId for authentication and authorization, to be used by Web Backends and APIs.  
 
-See [Overview](Overview.md)
+See [Overview](Overview)
 
 Since it uses the Authorization Code grant flow, with the Backend-For-Frontend pattern, it handles SPA's with backends. 
 
@@ -18,11 +18,11 @@ There are entry points in the functions for expansions.
 
 It is configurable.
 
-In the [step-by-step guide](step-by-step-guide.md) you'll find skeleton code for your own integration of this component.
+In the [step-by-step guide](step-by-step-guide) you'll find skeleton code for your own integration of this component.
 
 ## Where to find the component
 
-The component can be found on [nuget](), where both production versions and beta versions will be published.
+The component can be found on [nuget](https://www.nuget.org/packages/Fhi.HelseId), where both production versions and beta versions will be published.
 
 Dev and alpha version will be published on Githubs own package storage, [link to come]().
 
@@ -32,7 +32,7 @@ The component should be added to both the Web backend, and the  to any APIs of y
 
 ###  Detailed usage instructions
 
-Here you can find a detailed [step-by-step guide](step-by-step-guide.md)
+Here you can find a detailed [step-by-step guide](step-by-step-guide)
 
 ## Short overview of usage
 

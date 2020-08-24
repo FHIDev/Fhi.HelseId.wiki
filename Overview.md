@@ -84,7 +84,7 @@ The approval list is a part of the configuration
 * Can be controlled by code or configuration
 * Uses a set of default filenames  for typical cases:  Forbidden, Error, LoggedOut and StatusCode
 * These four can be explicitly controlled through configuration
-* See furhter down for skeleton-kode for call to an API, also see [Step by step guide](step-by-step-guide.md)
+* See furhter down for skeleton-kode for call to an API, also see [Step by step guide](step-by-step-guide)
 
 The package can be used both for the Web Backend and for any API.  It has two seperate parts for each of these.  The setup changes for each are shown below as Web and Api respectively.
 
