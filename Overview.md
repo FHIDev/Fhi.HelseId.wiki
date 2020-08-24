@@ -1,6 +1,6 @@
 # Introduction
 
-Fhi.HelseId is a package giving full integration to NHN HelseId for authentication and authorisation. 
+Fhi.HelseId is a package giving full integration to NHN HelseId for authentication and authorization. 
 
 Fhi.HelseId can be used for both Web backend, with full front-end support, and for a Web Api. 
 
@@ -32,16 +32,16 @@ The package has trace logging in multiple places, to be turned on/off through th
 
 ![](images/1.png)
 
-1) The user access the front end
-2) Front end calls backend
-3) Backend used the Fhi.HelseId component, triggered through the call event to call up to STS HelseId to start an authentication
-4) The login box appears. Normally a selection first of different possible providers are given, once the user have selected this, the appropriate login box is opened
-5) The user enters his/hers credentials
-6) Control is returned to the STS, which check the credentials.  If the are not passed the user is informed, and 4-6 is repeated
-7) Once the user is accepted, the identity token and a code is sent back to the Fhi.HelseId component in the backend.  The identity token will include a Hpr number, if the user has a such.
-8) The Fhi.HelseId will start using the code to get an access token.  This is repeated automatically to get refreshes.
-9) The Web backend starts a call to the respective Web Api using the access token it was given
-10) The Web Api uses its own Fhi.HelseId to verify the access token towards the STS.
+1. The user access the front end
+2. Front end calls backend
+3. Backend used the Fhi.HelseId component, triggered through the call event to call up to STS HelseId to start an authentication
+4. The login box appears. Normally a selection first of different possible providers are given, once the user have selected this, the appropriate login box is opened
+5. The user enters his/hers credentials
+6. Control is returned to the STS, which check the credentials.  If the are not passed the user is informed, and 4-6 is repeated
+7. Once the user is accepted, the identity token and a code is sent back to the Fhi.HelseId component in the backend.  The identity token will include a Hpr number, if the user has a such.
+8. The Fhi.HelseId will start using the code to get an access token.  This is repeated automatically to get refreshes.
+9. The Web backend starts a call to the respective Web Api using the access token it was given
+10. The Web Api uses its own Fhi.HelseId to verify the access token towards the STS.
 
 ## Details of the handshake with STS HelseId
 
