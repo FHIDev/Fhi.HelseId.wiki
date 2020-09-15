@@ -77,6 +77,8 @@ You can also add your own extra policies if you like.
 
 The component have an allowed-list, called Whitelist, where you can add people who do not fulfill policy 2 and 3, but should still be allowed in.  This list uses the pid_pseudonyms from HelseId.  It is meant for maintanance people to get access to the solution.
 
+When using the NHN Test environment, you can find your PID-pseudonyms by logging in [here](https://hid-mvcdemo-test.azurewebsites.net/).  For production in NHN you can log in [here](https://hid-mvcdemo-prod.azurewebsites.net/).  In both cases you get a list of all your properties, and one of them is the pid-pseudonym.  
+
 ### Endpoint and file protections and default filenames
 
 The system has default protection for endpoints and files on the webserver. There is some filenames that are default excluded, and you can of course change these if you like.  The names are: Forbidden, Error, LoggedOut and StatusCode.  
