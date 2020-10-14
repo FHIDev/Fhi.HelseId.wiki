@@ -97,6 +97,7 @@ public class Whitelistkonfigurasjon
 
 The MyHelseIdkonfigurasjon can be expanded with e.g. more scopes. There are a set of [built-in required scopes](https://github.com/folkehelseinstituttet/fhi.helseid/blob/7e67dc39b942d294d407907b323544789a4eec50/Fhi.HelseId/Web/HelseIdWebKonfigurasjon.cs#L64), and you can add more.   
 
+[Details of the HelseIdkonfigurasjon](helseidkonfigurasjon)
 
 ### **Get the configurations in the Startup constructor**
 
