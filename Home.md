@@ -60,6 +60,7 @@ The verbosity of the logging can be adjusted in the configuration.
 
 The component is fully configurable, and uses a set of feature flags to turn things on and off.  This is useful for both different environments, test, qa and prod, but also for different usages of the component.  E.g. if you don't need the HPR check, then just turn it off. 
 
+For [details, see here](helseidkonfigurasjon)
 
 ### Built-in policies
 

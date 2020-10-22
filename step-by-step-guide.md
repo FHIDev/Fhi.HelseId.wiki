@@ -45,6 +45,7 @@ The static class Kodekonstanter contains symbols for all possible categories in 
 Note:  Do not choose the ones that end in `Beskrivelse`. 
 
 
+
 ### **Adding configuration class for the allowed list**
 
 
@@ -251,3 +252,7 @@ Then load the config section in the Startup class constructor same way as with t
         }
 
 ```
+
+### Set up for use in a  webfarm
+
+See [details for this kind of setup](webfarmsetup)
