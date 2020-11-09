@@ -35,4 +35,8 @@ Finally you must register that the application uses the HelseIdEnterpriseCertifi
 
 `services.AddHelseIdWebAuthentication(_demoHelseIdConfiguration, _redirectPagesConfiguration, _hprConfiguration, _whitelist, new HelseIdEnterpriseCertificateSecretHandler());`
 
+### Shared Secret
+If you don't specify a secret handler we default to the `HelseIdSharedSecretHandler`.
 
+### Custom secret types
+If you have specific needs for handling secrets that are not supported by the above you can implement the `IHelseIdSecretHandler `on your own. The interface exposes one method: `void AddSecretConfiguration(IHelseIdWebKonfigurasjon configAuth, OpenIdConnectOptions options)` that you must implement.
