@@ -33,4 +33,13 @@ Man må sette opp HprFactory som en dependency injection klasse i Startup.cs, s�
     services.AddScoped<IHprFactory, HprFactory>();
 ```
 
+### Bruk med samtlige kategorier
+
+Dersom man ønsker å få ut samtlige godkjente kategorier på en person, uavhengig av hva som applikasjonen aksepterer for autorisasjon, må disse legges til, og det gjør man enklest som vist under:
+
+Man endrer linje 17 ovenfor til:
+
+```cs
+        hprService = hprFactory.CreateHprService().LeggTilAlleKategorier();
+```
 
