@@ -20,7 +20,7 @@ Eksempelkode for å trekke ut denne informasjonen:
         public async Task<HtmlString> HprGodkjenninger()
         {
             var godkjenningsListe = await hprService.HentGodkjenninger(currentUser.HprNummer);
-            var beskrivelsesListe = godkjenningsListe.ToList().Select(o => o.Description);
+            var beskrivelsesListe = godkjenningsListe.Select(o => o.Description);
             var godkjenningSomString = string.Join(' ', beskrivelsesListe);
             return new HtmlString(godkjenningSomString);
         }
