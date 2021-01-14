@@ -17,8 +17,6 @@ Eksempelkode for å trekke ut denne informasjonen:
             hprService = hprFactory.CreateHprService();
         }
 
-        public HtmlString Username => new(currentUser.Name);
-
         public async Task<HtmlString> HprGodkjenninger()
         {
             var godkjenningsListe = await hprService.HentGodkjenninger(currentUser.HprNummer);
