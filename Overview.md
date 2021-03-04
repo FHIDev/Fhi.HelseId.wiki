@@ -21,7 +21,7 @@ This is the core package which contains common code, and also the implementation
 This is the package for asp.net core background process requiring machine-to-machine tokens.
 
 This package depends on Fhi.HelseId so including this package will also drag that one in. 
-See [implementation details](Fhi.Helseid.Worker.md)
+See [implementation details](Fhi.HelseId.Worker)
 
 ## Fhi.HelseId.Altinn
 
