@@ -1,14 +1,38 @@
 # Introduction
 
-Fhi.HelseId is a package giving full integration to NHN HelseId for authentication and authorization. 
+Fhi.HelseId is set of packages giving full integration to NHN HelseId for authentication and authorization. 
 
-Fhi.HelseId can be used for both Web backend, with full front-end support, and for a Web Api. 
+Fhi.HelseId can be used for both Web backend, with full front-end support, for a Web Api and for background processes (worker processes) using machine tokens.
+
+# The different packages
+
+There are currently three packages:
+
+* Fhi.HelseId
+* Fhi.HelseId.Worker
+* Fhi.HelseId.Altinn
+
+## Fhi.HelseId
+
+This is the core package which contains common code, and also the implementations for Web and WebApi. 
+
+## Fhi.HelseId.Worker
+
+This is the package for asp.net core background process requiring machine-to-machine tokens.
+
+This package depends on Fhi.HelseId so including this package will also drag that one in. 
+See [implementation details](Fhi.Helseid.Worker.md)
+
+## Fhi.HelseId.Altinn
+
+This package contains code to access AltInn.  It does not directly depend on Fhi.HelseId, but is meant to work side-by-side with Fhi.HelseId.
+
 
 # What is needed for access
 
 * User must be authenticated using one of the providers (e.g. bankid)  (Mandatory)
 * User has a hpr-number  (Option)
-* User must be in one of the specificed health user categories (e.g. Doctor) (Option)
+* User must be in one of the specified health user categories (e.g. Doctor) (Option)
 
 # Authorization flow
 
@@ -16,13 +40,13 @@ Fhi.HelseId can be used for both Web backend, with full front-end support, and f
 * Backend handles for Frontend
 * The Flow is automatically handled
 * Have a default set of policies 
-* Default is implementet to be easily changed, and can be done manually instead
+* Default is implemented to be easily changed, and can be done manually instead
 * Built-in logging, based on Microsoft logging abstractions
 
 # Configuration
 
 * The package is controlled through configuration
-* There are a sereis of feature flags in the configuration, to turn on/off based on need or environment
+* There are a series of feature flags in the configuration, to turn on/off based on need or environment
 
 # Debug logging
 
@@ -53,7 +77,7 @@ After the identity-token and code has been received, the Fhi.HelseId will, **if*
 
 ![](images/3.png)
 
-When the client access the applications url, it will start a load of the front end.  The front end execution on the client will get a cookie from the backend.  The backend will normally start an authentication flow with the STS, invoking a CLient Authentication session as explained above.
+When the client access the applications url, it will start a load of the front end.  The front end execution on the client will get a cookie from the backend.  The backend will normally start an authentication flow with the STS, invoking a Client Authentication session as explained above.
 
 The backend will get two tokens, an identity-token (marked red) and an access token (marked green).  The access token is used to access the underlying APIs.
 
@@ -62,7 +86,7 @@ The backend will get two tokens, an identity-token (marked red) and an access to
 There are 3 built-in policies:
 * You must be authenticated
 * You must have an Hpr-number
-* You must be in an approved categori 
+* You must be in an approved category 
 
 Policy 2 og 3 can be turned off using one of the feature flags in the configuration
 
@@ -84,7 +108,7 @@ The approval list is a part of the configuration
 * Can be controlled by code or configuration
 * Uses a set of default filenames  for typical cases:  Forbidden, Error, LoggedOut and StatusCode
 * These four can be explicitly controlled through configuration
-* See furhter down for skeleton-kode for call to an API, also see [Step by step guide](step-by-step-guide)
+* See further down for skeleton-code for call to an API, also see [Step by step guide](step-by-step-guide)
 
 The package can be used both for the Web Backend and for any API.  It has two seperate parts for each of these.  The setup changes for each are shown below as Web and Api respectively.
 
@@ -92,7 +116,7 @@ The package can be used both for the Web Backend and for any API.  It has two se
 
 ### Changes to Web part:  Startup class, Configure method
 
-Red marked is what you must change.  Yellow marked is what you probably allready have in, but ensure it is there.  Green marked is whatever server option you use, in our case we use the one marked below in green.
+Red marked is what you must change.  Yellow marked is what you probably already have in, but ensure it is there.  Green marked is whatever server option you use, in our case we use the one marked below in green.
 
 ![](images/4.png)
 
@@ -143,7 +167,7 @@ The NHN hosting has multiple environments, which goes to either the Test or the 
 ![](images/9.png)
 
 * HelseId itself can be accessed from both HelseNett and from internet
-* If you use the Hpr, it is not accessible on the internet (Test might be), so then you just turn the Hpr access off using the appropriate geature flag in the config. 
+* If you use the Hpr, it is not accessible on the internet (Test might be), so then you just turn the Hpr access off using the appropriate feature flag in the config. 
 
 # Application identities
 
@@ -164,7 +188,7 @@ List will be coming.
 * Building on Microsoft OpenIdConnect  and components from the Open Source project  Identityserver
 * Have a series of extension methods, which easily can be split up, if you need to use only parts of it. 
 * Simple to expand with your own policies
-* The extension methods have entry points for expansion (feel free to contriobnute more if needed, we do take Pull Requests)  
+* The extension methods have entry points for expansion (feel free to contribute more if needed, we do take Pull Requests)  
 * Configuration controlled
 * Skeleton code for easy use
 
