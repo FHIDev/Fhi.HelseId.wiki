@@ -22,6 +22,14 @@ When the public key is registered in HelseID you must do the following changes i
 3. Change your appsettings.json and let the ClientSecret be the file name of the JWK file.
 For instance: `"ClientSecret": "C:\\temp\\fhi.demoapp.secret.json"`
 
+### Json Web Key (JWK) from Selvbetjening config files
+
+If you are using the Nhn HelseId Selvbetjening, and generates a key file, you can use this secrethandler to read the key from that file.
+
+1. Change your Startup.cs file and add a secret handler of the `HelseIdSelvbetjeningSecretHandler` type: `services.AddHelseIdWebAuthentication(_demoHelseIdConfiguration, _redirectPagesConfiguration, _hprConfiguration, _whitelist, new HelseIdSelvbetjeningSecretHandler());`
+
+2. Place the config file in a a known folder, root works fine, and set the ClientSecret to the name of the file.
+
 ### RSA Key in XML Format
 These secrets are handled the same way as JWK's, but the text file contains the signing key as xml instead of json. Use the HelseIdRsaXmlSecretHandler type instead of the `HelseIdJwkSecretHandler`. 
 
