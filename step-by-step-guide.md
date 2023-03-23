@@ -1,27 +1,80 @@
 # Step by step guide to implementation
 
-## Adding the Fhi.HelseId component to your Web Backend
 
-### **Add your own configuration class**
 
-Fhi.HelseId has a built-in abstract configuration class, which contains the required and default settings you need.  You need to create your own configuration class where you might add other settings if you need that.
+## Set up the appsettings.json configuration file
 
-For dependency injection of this class, it is wise to also add an interface for it.
+A minimal configuration file is shown below. The settings for the HelseId configuration is as described in the json below:
 
-``` csharp
-using Fhi.HelseId.Web;
+```json
 
- public interface IMyHelseIdkonfigurasjon : IHelseIdWebKonfigurasjon
-    {
-
-    }
-
-  public class MyHelseIdkonfigurasjon : HelseIdWebKonfigurasjon,  IMyHelseIdkonfigurasjon
-    {
-
-    }   
+  "HelseIdWebKonfigurasjon": {
+    "Authority": "https://helseid-sts.test.nhn.no/",
+    "ClientId": "your_client_id",
+    "ClientSecret": "your_client_secret or file name for keypairs",
+    "Scopes": [
+      "yourorg:your_system.api/all"
+    ],
+   }
 
 ```
+
+This configuration utilizes default values for the other settings. You can add these to the configuration file if you want to override the default values.
+
+PS: If you don't call any Api's just remove the whole Scopes block.
+
+## Adding the Fhi.HelseId component to your Web Backend
+
+The Fhi.HelseId component is a NuGet package that you can add to your project. The package is available on [NuGet.org](https://www.nuget.org/packages/Fhi.HelseId/).
+
+You can add the following line to your csproj file:
+
+```xml
+<PackageReference <PackageReference Include="Fhi.HelseId" Version="5.0.0" />/>  // Note, check for the latest version on NuGet.org
+```
+
+In the Program.cs (or Startup.cs if older):
+
+Add the following under the section where services are defined:
+
+```csharp
+var authBuilder = new HelseIdWebAuthBuilder(builder.Configuration, builder.Services);
+authBuilder.AddHelseIdWebAuthentication();
+```
+
+Then add the following under the section where the app is configured:
+
+```csharp
+authBuilder.UseAuth(app).UseHelseIdProtectedPaths();
+```
+---------
+
+## TL;RD  - Under construction
+
+    "RedirectPagesKonfigurasjon": {
+    "Forbidden": "/Forbidden.html",
+    "LoggedOut": "/loggedout.html",
+    "Error": "/Error.html",
+    "Statuscode": "/Statuscode.html"
+  },
+  "Whitelistkonfigurasjon": {
+    "Whitelist": [
+      {
+        "PidPseudonym": "QoRoAZVcDB+g7BogVEekz5OpBEHw9k/JvJfBzoaG+iY=",
+        "Name": "ANDREAS RUGLAND fnr 21051668852"
+      }
+    ]
+  }
+
+```
+
+The HelseIdWebKonfigurasjon can be expanded with e.g. more scopes. There are a set of [built-in required scopes](https://github.com/folkehelseinstituttet/fhi.helseid/blob/7e67dc39b942d294d407907b323544789a4eec50/Fhi.HelseId/Web/HelseIdWebKonfigurasjon.cs#L64), and you can add more.   
+
+[Details of the HelseIdkonfigurasjon](helseidkonfigurasjon)
+
+
+
+
 
 ### **Add Hpr categories to be on approved list**
 
@@ -59,46 +112,6 @@ public class Whitelistkonfigurasjon
 
 ```
 
-### **Set up the appsettings.json configuration file**
-
-```json
- "HprKonfigurasjon": {
-    "Url": "https://register.test.nhn.no/v2/HPR",
-    "Brukernavn": "your_hpr_login",
-    "Passord": "your_hpr_password"
-  },
-  "MyHelseIdkonfigurasjon": {
-    "AuthUse": "true",
-    "UseHprNumber":  "true",
-    "UseHttps": "true",
-    "Authority": "https://helseid-sts.test.nhn.no/",
-    "ClientId": "your_client_id",
-    "ClientSecret": "your_client_secret",
-    "Scopes": [
-      "yourorg:your_api/gateway"
-    ],
-    "SecurityLevels": ["3","4"]
-  },
-    "RedirectPagesKonfigurasjon": {
-    "Forbidden": "/Forbidden.html",
-    "LoggedOut": "/loggedout.html",
-    "Error": "/Error.html",
-    "Statuscode": "/Statuscode.html"
-  },
-  "Whitelistkonfigurasjon": {
-    "Whitelist": [
-      {
-        "PidPseudonym": "QoRoAZVcDB+g7BogVEekz5OpBEHw9k/JvJfBzoaG+iY=",
-        "Name": "ANDREAS RUGLAND fnr 21051668852"
-      }
-    ]
-  }
-
-```
-
-The MyHelseIdkonfigurasjon can be expanded with e.g. more scopes. There are a set of [built-in required scopes](https://github.com/folkehelseinstituttet/fhi.helseid/blob/7e67dc39b942d294d407907b323544789a4eec50/Fhi.HelseId/Web/HelseIdWebKonfigurasjon.cs#L64), and you can add more.   
-
-[Details of the HelseIdkonfigurasjon](helseidkonfigurasjon)
 
 ### **Get the configurations in the Startup constructor**
 

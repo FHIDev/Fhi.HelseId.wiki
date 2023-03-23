@@ -3,13 +3,14 @@
 The settings for the HelseId configuration is as described in the json below:
 
 ```json
-"MyHelseIdkonfigurasjon": {
+"HelseIdWebKonfigurasjon": {
     "AuthUse": "true",
+    "UseHpr": "true",
     "UseHprNumber":  "true",
     "UseHttps": "true",
     "Authority": "https://helseid-sts.test.nhn.no/",
     "ClientId": "your_client_id",
-    "ClientSecret": "your_client_secret",
+    "ClientSecret": "your_client_secret or file name for keypairs",  // See last section below for details and use with keypairs
     "Scopes": [
       "yourorg:your_api/gateway"
     ],
@@ -25,7 +26,8 @@ The following fields have default values:
 
 ```
    "AuthUse": "true",
-   "UseHprNumber":  "true",
+   "UseHprNumber":  "true",  // HprNumber is the Hpr number of the user
+   "UseHpr": "false",  // Control if you want to use the Hpr register, to check for existence of the user or if it is in a approved Hpr category. Note this needs extra configuration
    "UseHttps": "true",
    "Debug":"false"
 ```
@@ -60,3 +62,9 @@ You need to set values for the following three fields:
 The Authority is the link to the STS, and shown above is the correct setting for Test, which can also be used for development and QA (at NHN).  It should be replaced with https://helseid-sts.nhn.no/ for production.
 
 The ClientId and ClientSecret are given to you as part of the registration in HelseId.  For Test (including Dev and QA) you will be given these values.  For production, NHN will replace these values with the correct values as part of their Octopus deployment.  If you don't host at NHN you need to procure these values too, and add them to during your own deployment.  They should not be stored in source control.
+
+## ClientSecret
+
+This field can have multiple usages e.g. for Keypairs.
+
+See details in the [Handling of various secret types](Handling-of-various-secret-types.md) page.
