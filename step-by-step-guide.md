@@ -269,3 +269,13 @@ Then load the config section in the Startup class constructor same way as with t
 ### Set up for use in a  webfarm
 
 See [details for this kind of setup](webfarmsetup)
+
+
+### Calling anonymous endpoints when using AuthHeaderHandler
+
+You may at some point wish to call anonymous endpoints with a HttpClient that is using AuthHeaderHandler. You can accomplish this by passing a specific Option to the HttpRequestMessage. If an Option named "Anonymous" is added the handler will not try to retrieve an access token:
+```cs
+var request = new HttpRequestMessage(HttpMethod.Get, "https://mysite/info");
+request.Options.TryAdd("Anonymous", "");
+client.SendAsync(request);
+```
