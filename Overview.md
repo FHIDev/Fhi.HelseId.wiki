@@ -15,11 +15,10 @@ There are currently four main packages:
 
 |Package|Purpose|Version|Comment|
 |---|---|---|---|
-|Fhi.HelseId.Web|For Web backends|<img alt="NuGet Version" src="https://img.shields.io/nuget/:variant/Fhi.HelseId.Web">|Full front-end support, Angular, React|
-|Fhi.HelseId.Blazor|For Blazor||Full support for Blazor in Server mode.  WASM is not supported by HelseId|
-|Fhi.HelseId.Api|For Web APIs||Incoming Api handling of access tokens|
-|Fhi.ClientCredentials|For API's who calls other Api's, backgroundprocesses, and similar|<img alt="NuGet Version" src="https://img.shields.io/nuget/:variant/Fhi.ClientCredentials">
-|Machine-to-machine tokens|
+|[Fhi.HelseId.Web](https://www.nuget.org/packages/Fhi.HelseId.Web)|For Web backends|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.HelseId.Web">|Full front-end support, Angular, React|
+|[Fhi.HelseId.Blazor](https://www.nuget.org/packages/Fhi.HelseId.Blazor)|For Blazor|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.HelseId.Blazor">|Full support for Blazor in Server mode.  WASM is not supported by HelseId|
+|[Fhi.HelseId.Api](https://www.nuget.org/packages/Fhi.HelseId.Api)|For Web APIs|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.HelseId.Api">|Incoming Api handling of access tokens|
+|[Fhi.ClientCredentials](https://www.nuget.org/packages/Fhi.ClientCredentialsKeypairs)|For API's who calls other Api's, backgroundprocesses, and similar|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.ClientCredentialsKeypairs">|Machine-to-machine tokens|
 
 # What is needed for access
 
