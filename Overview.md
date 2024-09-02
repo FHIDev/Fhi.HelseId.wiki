@@ -6,46 +6,39 @@ Fhi.HelseId can be used for both Web backend, with full front-end support, for a
 
 # The different packages
 
-There are currently three packages:
+There are currently four main packages:
 
-* Fhi.HelseId
-* Fhi.HelseId.Worker
-* Fhi.HelseId.Altinn
+* Fhi.HelseId.Web
+* Fhi.HelseId.Api
+* Fhi.HelseId.Blazor
+* Fhi.ClientCredentials
 
-## Fhi.HelseId
-
-This is the core package which contains common code, and also the implementations for Web and WebApi. 
-
-## Fhi.HelseId.Worker
-
-This is the package for asp.net core background process requiring machine-to-machine tokens.
-
-This package depends on Fhi.HelseId so including this package will also drag that one in. 
-See [implementation details](Fhi.HelseId.Worker)
-
-## Fhi.HelseId.Altinn
-
-This package contains code to access AltInn.  It does not directly depend on Fhi.HelseId, but is meant to work side-by-side with Fhi.HelseId.
-
+|Package|Purpose|Version|Comment|
+|---|---|---|---|
+|Fhi.HelseId.Web|For Web backends|<img alt="NuGet Version" src="https://img.shields.io/nuget/:variant/Fhi.HelseId.Web">|Full front-end support, Angular, React|
+|Fhi.HelseId.Blazor|For Blazor||Full support for Blazor in Server mode.  WASM is not supported by HelseId|
+|Fhi.HelseId.Api|For Web APIs||Incoming Api handling of access tokens|
+|Fhi.ClientCredentials|For API's who calls other Api's, backgroundprocesses, and similar|<img alt="NuGet Version" src="https://img.shields.io/nuget/:variant/Fhi.ClientCredentials">
+|Machine-to-machine tokens|
 
 # What is needed for access
 
-* User must be authenticated using one of the providers (e.g. bankid)  (Mandatory)
-* User has a hpr-number  (Option)
-* User must be in one of the specified health user categories (e.g. Doctor) (Option)
+* User must be authenticated using one of the providers (e.g. bankid, helseId)  (Mandatory)
+* User may have a hpr-number  (Option)
+* User may be in one of the specified health user categories (e.g. Doctor) (Option)
 
 # Authorization flow
 
 * It uses Authorization Code Flow
 * Backend handles for Frontend
 * The Flow is automatically handled
-* Have a default set of policies 
+* Have a default set of policies
 * Default is implemented to be easily changed, and can be done manually instead
 * Built-in logging, based on Microsoft logging abstractions
 
 # Configuration
 
-* The package is controlled through configuration
+* The packages are controlled through configuration
 * There are a series of feature flags in the configuration, to turn on/off based on need or environment
 
 # Debug logging

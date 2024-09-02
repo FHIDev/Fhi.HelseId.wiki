@@ -1,14 +1,14 @@
-# Welcome to the Fhi.Helseid wiki!
+# Welcome to the Fhi.Helseid wiki
 
 ## Introduction
 
-The Fhi.HelseId component give full integration to NHN HelseId for authentication and authorization, to be used by Web Backends and APIs.  
+The Fhi.HelseId components give full integration to NHN HelseId for authentication and authorization, to be used by Web Backends and APIs.  
 
 See [Overview](Overview)
 
-Since it uses the Authorization Code grant flow, with the Backend-For-Frontend pattern, it handles SPA's with backends. 
+Since it uses the Authorization Code grant flow, with the Backend-For-Frontend pattern, it handles SPA's with backends.
 
-It is build on Microsoft.OpedIdConnect and IdentityServer components.
+It is build on Microsoft.OpenIdConnect and IdentityServer components.
 
 It has a series of extension methods you can use.
 
@@ -22,9 +22,7 @@ In the [step-by-step guide](step-by-step-guide) you'll find skeleton code for yo
 
 ## Where to find the component
 
-The component can be found on [nuget](https://www.nuget.org/packages/Fhi.HelseId), where both production versions and beta versions will be published.
-
-Dev and alpha version will be published on Githubs own package storage, [link to come]().
+The component can be found on [nuget](https://www.nuget.org/packages/Fhi.HelseId)..
 
 ## How to use the component
 
