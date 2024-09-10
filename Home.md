@@ -2,11 +2,25 @@
 
 ## Introduction
 
-Fhi.HelseId is set of packages giving full integration to NHN HelseId for authentication and authorization. 
+Fhi.HelseId is set of packages giving full integration to NHN HelseId for authentication and authorization.
 
 Fhi.HelseId can be used for both Web backend, with full front-end support, for a Web Api and for background processes (worker processes) using machine tokens.
 
-## The different packages
+## Changes in version 6.0
+
+### Upgrading
+
+Version 6 introduces new packages to replace the older ones.
+If you're upgrading you need to do some changes in your code.
+
+See [Upgrade to version 6.0](UpgradeToVersion6) for more information.
+
+### Swagger logins in development  :star:
+
+You can now have login to HelseId directly in Swagger, using the [Swagger package](https://www.nuget.org/packages/Fhi.HelseId.Swagger).
+For details, see [the readme here](https://github.com/FHIDev/fhi.helseid/tree/master/Fhi.HelseId.Swagger)
+
+## The different primary packages
 
 There are currently four main packages:
 
@@ -16,6 +30,7 @@ There are currently four main packages:
 * Fhi.ClientCredentials
 
 and one package for the controllers for login, logout, and error handling:
+
 * Fhi.AuthControllers
 
 |Package|Purpose|Version|Comment|

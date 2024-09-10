@@ -1,8 +1,8 @@
-# Setup a Web Backend with Fhi.HelseId
+# Setup a Web Backend with Fhi.HelseId.Web
 
-## Most simple setup of the application
+## The most simple setup of the application
 
-Let's assume you only need a web backend with ordinary user login, and no special requirements.  This is the most simple setup.
+Let's assume you only need a web backend with ordinary user login, and no special requirements, that is no apis to be called.  This is the most simple setup.
 
 ### Step 1: Add the package
 
