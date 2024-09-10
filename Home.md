@@ -1,86 +1,44 @@
-# Welcome to the Fhi.Helseid wiki
+# Overview
 
 ## Introduction
 
-The Fhi.HelseId components give full integration to NHN HelseId for authentication and authorization, to be used by Web Backends and APIs.  
+Fhi.HelseId is set of packages giving full integration to NHN HelseId for authentication and authorization. 
 
-See [Overview](Overview)
+Fhi.HelseId can be used for both Web backend, with full front-end support, for a Web Api and for background processes (worker processes) using machine tokens.
 
-Since it uses the Authorization Code grant flow, with the Backend-For-Frontend pattern, it handles SPA's with backends.
+## The different packages
 
-It is build on Microsoft.OpenIdConnect and IdentityServer components.
+There are currently four main packages:
 
-It has a series of extension methods you can use.
+* Fhi.HelseId.Web
+* Fhi.HelseId.Api
+* Fhi.HelseId.Blazor
+* Fhi.ClientCredentials
 
-It is simple to expand using your own policies if the built-ins are not enough.
+and one package for the controllers for login, logout, and error handling:
+* Fhi.AuthControllers
 
-There are entry points in the functions for expansions.
+|Package|Purpose|Version|Comment|
+|---|---|---|---|
+|[Fhi.HelseId.Web](https://www.nuget.org/packages/Fhi.HelseId.Web)|For Web backends|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.HelseId.Web">|Full front-end support, Angular, React|
+|[Fhi.AuthControllers](https://www.nuget.org/packages/Fhi.HelseId.AuthControllers)|For Web backends|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.AuthControllers">|Controllers for login, logout, and error handling|
+|[Fhi.HelseId.Blazor](https://www.nuget.org/packages/Fhi.HelseId.Blazor)|For Blazor|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.HelseId.Blazor">|Full support for Blazor in Server mode.  WASM is not supported by HelseId|
+|[Fhi.HelseId.Api](https://www.nuget.org/packages/Fhi.HelseId.Api)|For Web APIs|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.HelseId.Api">|Incoming Api handling of access tokens|
+|[Fhi.ClientCredentials](https://www.nuget.org/packages/Fhi.ClientCredentialsKeypairs)|For API's who calls other Api's, backgroundprocesses, and similar|<img alt="NuGet Version" src="https://img.shields.io/nuget/v/Fhi.ClientCredentialsKeypairs">|Machine-to-machine tokens|
 
-It is configurable.
+## NHN Selvbetjening for HelseId
 
-In the [step-by-step guide](step-by-step-guide) you'll find skeleton code for your own integration of this component.
+See the [documentation](https://selvbetjening.test.nhn.no/docs#helseid) for information
 
-## Where to find the component
+In Selvbetjening you register your clients and APIs.  The clients must also be configured, and you will get a json file with ready-to-go configuration including a generated Jwk keypair.
 
-The component can be found on [nuget](https://www.nuget.org/packages/Fhi.HelseId)..
+## Setup
 
-## How to use the component
+See [Setup WebBackend](SetupWebBackend) for how to set up a Web Backend.
 
-The component should be added to both the Web backend, and the  to any APIs of your own that the backend uses,a dn which you want to protect with an access token.
+See [Setup Webbackend with Blazor](SetupWebBackendBlazor) for how to set up a Web Backend with Blazor.
 
-###  Detailed usage instructions
+See [Setup Api](SetupApi) for how to set up a Web Api for incoming requests.
 
-Here you can find a detailed [step-by-step guide](step-by-step-guide)
-
-## Short overview of usage
-
-### How to get access to your application
-
-The user authenticates using one of the HelseId providers, it can be Bank-Id, BankAccess or any of the providers they have made available.  See [here]() for more details.
-
-The component also can access the HPR register, using the Hpr number for a user, and then check if the person is within any given HPR category.  The component can be configured  to allow for a set of HPR categories.
-
-### Authorization flow
-
-The component uses Authorization Code grant flow.  
-
-The backend handles all tokens, and provides an encrypted cookie for the frontend. No token is present with the client SPA. 
-
-The flow is automatically handled, and a protection middleware for all files and api endpoints is included.
-
-### Logging
-
-The component is set up with comprehensive logging, based on the Microsoft logging abstractions.  We recommend using Serilog as the application logging framework, which can be set up to retreive the Microsoft logging. 
-
-The verbosity of the logging can be adjusted in the configuration. 
-
-### Configurations
-
-The component is fully configurable, and uses a set of feature flags to turn things on and off.  This is useful for both different environments, test, qa and prod, but also for different usages of the component.  E.g. if you don't need the HPR check, then just turn it off. 
-
-For [details, see here](helseidkonfigurasjon)
-
-### Built-in policies
-
-There are three build-in policies:
-
-1) You must be authenticated
-2) You must have a HPR number
-3) You must be in a HPR approved category
-
-Policy 2) and 3) can be turned off.  You can also turn off 1) but that means your application will run with no authentication at all.  That can come in handy for development, but in production you would always run with this on.
-
-You can also add your own extra policies if you like. 
-
-### Allow listing
-
-The component have an allowed-list, called Whitelist, where you can add people who do not fulfill policy 2 and 3, but should still be allowed in.  This list uses the pid_pseudonyms from HelseId.  It is meant for maintanance people to get access to the solution.
-
-When using the NHN Test environment, you can find your PID-pseudonyms by logging in [here](https://hid-mvcdemo-test.azurewebsites.net/).  For production in NHN you can log in [here](https://hid-mvcdemo-prod.azurewebsites.net/).  In both cases you get a list of all your properties, and one of them is the pid-pseudonym.  
-
-### Endpoint and file protections and default filenames
-
-The system has default protection for endpoints and files on the webserver. There is some filenames that are default excluded, and you can of course change these if you like.  The names are: Forbidden, Error, LoggedOut and StatusCode.  
-
-
+See [Setup API as a client](SetupClientCredentials) for how to set up a client credentials setup for use in APIs or standalone services to call other APIs.
 
