@@ -34,7 +34,7 @@ In Selvbetjening you register your clients and APIs.  The clients must also be c
 
 ## Setup
 
-See [Setup WebBackend](SetupWebBackend) for how to set up a Web Backend.
+See [Setup WebBackend](SetupWebBackend) for how to set up a Web Backend, with AuthControllers.
 
 See [Setup Webbackend with Blazor](SetupWebBackendBlazor) for how to set up a Web Backend with Blazor.
 
