@@ -1,8 +1,17 @@
 # What is DPoP
 DPoP (Distributed Proof of Posession) is an addition to the OAuth specification ([RFC9449](https://datatracker.ietf.org/doc/html/rfc9449)) that mitigates the risk of an attacker obtaining an access token to access your APIs. It is a requirement in the NHN security profile.
 
+# TL;DR summary (what you must know)
+- DPoP is a new type of access tokens that replaces Bearer tokens
+- DPoP prevents theft of access tokens and replay attacks against your services 
+- Moving to DPoP tokens is a breaking change
+- We will have to transition from Bearer to DPoP tokens
+- You can control the DPoP behavior with bool-flags in appsettings
+
 # How does it work
-Compared with normal Bearer authentication, DPoP has its own authentication scheme (DPoP) in addition to a DPoP-header (the proof) which is sent alongside the HTTP request.
+In short, DPoP authentication tokens have an associated proof. The proof will change on each request and is signed using a private key by the client. The public key is attached to the proof and is used to verify that the proof is valid. An API will not accept the same proof more than one time.
+
+Compared with Bearer authentication tokens, DPoP has its own authentication scheme (DPoP) in addition to a DPoP-header (the proof) which is sent alongside the HTTP request.
 
 Normally your HTTP request has a Bearer authentication token, like this:
 
@@ -10,146 +19,46 @@ Normally your HTTP request has a Bearer authentication token, like this:
 POST https://test-personoppslagapi-grunndata.fhi.no/V2/Person HTTP/1.1
 Host: test-personoppslagapi-grunndata.fhi.no
 Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Ijc4NjY3R...
-X-Correlation-ID: 2592156e-7e16-4334-a70e-3a5030329d7b
-traceparent: 00-e7e57a193132cd50a00c5a9f0be43dde-af6906de6aa056ba-00
 Content-Type: application/json; charset=utf-8
 Content-Length: 125
 
 {"fnr":"03742297208","id":null,"key":null,"inclHistory":true,"infoParts":"AllFhi","constructParts":"Alle","inclRawdata":true}
 ```
 
-
-With DPoP, the Authentication scheme is changed to `DPoP` and it also introduces a new DPoP header (referred to as the _proof_).
+With DPoP, the Authentication scheme is changed to `DPoP` and it also introduces a new DPoP header (referred to as the _proof_). Both of these are JWKs where the STS signs the access token JWK using its private key, while the client uses its private key to sign the DPoP proof.
 
 ```http
 POST https://test-personoppslagapi-grunndata.fhi.no/V2/Person HTTP/1.1
 Host: test-personoppslagapi-grunndata.fhi.no
 Authorization: DPoP eyJhbGciOiJSUzI1NiIsImtpZCI6Ijc4NjY3Rjk...
 DPoP: eyJhbGciOiJQUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7I...
-X-Correlation-ID: caef1419-a500-476a-a7d6-8537ad9b6570
-Transfer-Encoding: chunked
-traceparent: 00-5bb15216221eb2798c582326ee049fe7-a442ac060a16b6cc-00
 Content-Type: application/json; charset=utf-8
 Content-Length: 125
 
 {"fnr":"03742297208","id":null,"key":null,"inclHistory":true,"infoParts":"AllFhi","constructParts":"Alle","inclRawdata":true}
 ```
 
-## Header
+## Authorization header (access token)
 
-JWT Header:
+The DPoP authentication header introduces a new `jkt`-claim, which is a thumbprint of the JWK in the DPoP proof. The jkt value binds the access token to the public key being used by the client. This is originally part of the token request to the STS (authorization server), and is therefore part of the access token and can be trusted as it is part of the signed JWK.
+
+JWT Body (shortened for brevity, the rest is identical to a Bearer token):
 ```json
 {
-  "alg": "RS256",
-  "kid": "78667F90DC11BF04BD9467D1F9120C4A4340B4CF",
-  "x5t": "eGZ_kNwRvwS9lGfR-RIMSkNAtM8",
-  "typ": "JWT"
-}
-```
-JWT Body:
-```json
-{
-  "iss": "https://helseid-sts.test.nhn.no",
-  "nbf": 1727682258,
-  "iat": 1727682258,
-  "exp": 1727682858,
-  "aud": [
-    "fhi:grunndata.personoppslagapi",
-    "fhi:grunndata.oppslagapi"
-  ],
+  ...
   "cnf": {
     "jkt": "2qFx_g8VE9e2TGrekkhLQ-2W4ChWvEHUtpW7tlRvJk8"
-  },
-  "scope": [
-    "openid",
-    "profile",
-    "helseid://scopes/identity/pid",
-    "helseid://scopes/identity/pid_pseudonym",
-    "helseid://scopes/identity/security_level",
-    "fhi:grunndata.personoppslagapi/grunndata",
-    "fhi:grunndata.oppslagapi/all",
-    "offline_access"
-  ],
-  "amr": [
-    "pwd"
-  ],
-  "client_id": "20cfbb73-4cb2-4b20-b801-e805da5c14d5",
-  "client_amr": "private_key_jwt",
-  "sub": "PGzVzvP2JvlXV++OJSJAQG5d99BH8QsikmxpdIAKSZk=",
-  "auth_time": 1727682257,
-  "idp": "testidp-oidc",
-  "helseid://claims/identity/pid": "06828399789",
-  "helseid://claims/identity/security_level": "4",
-  "helseid://claims/identity/pid_pseudonym": "PGzVzvP2JvlXV++OJSJAQG5d99BH8QsikmxpdIAKSZk=",
-  "helseid://claims/hpr/hpr_number": "565505933",
-  "name": "KVART GREVLING",
-  "given_name": "KVART",
-  "middle_name": "",
-  "family_name": "GREVLING",
-  "helseid://claims/client/amr": "rsa_private_key",
-  "helseid://claims/client/client_name": "FOLKEHELSEINSTITUTTET - Fhi.Grunndata.OppslagWeb2",
-  "sid": "4FDA9139E77464F756C7F17F9490DBC5",
-  "jti": "C766AF2D635758C28D1A36ABD109F992"
+  }
+  ...
 }
 ```
 
-Bearer
-JWT Header:
-```json
-{
-  "alg": "RS256",
-  "kid": "78667F90DC11BF04BD9467D1F9120C4A4340B4CF",
-  "x5t": "eGZ_kNwRvwS9lGfR-RIMSkNAtM8",
-  "typ": "JWT"
-}
-```
 
-JWT Body:
-```json
-{
-  "iss": "https://helseid-sts.test.nhn.no",
-  "nbf": 1727682759,
-  "iat": 1727682759,
-  "exp": 1727683359,
-  "aud": [
-    "fhi:grunndata.personoppslagapi",
-    "fhi:grunndata.oppslagapi"
-  ],
-  "scope": [
-    "openid",
-    "profile",
-    "helseid://scopes/identity/pid",
-    "helseid://scopes/identity/pid_pseudonym",
-    "helseid://scopes/identity/security_level",
-    "fhi:grunndata.personoppslagapi/grunndata",
-    "fhi:grunndata.oppslagapi/all",
-    "offline_access"
-  ],
-  "amr": [
-    "pwd"
-  ],
-  "client_id": "20cfbb73-4cb2-4b20-b801-e805da5c14d5",
-  "client_amr": "private_key_jwt",
-  "sub": "PGzVzvP2JvlXV++OJSJAQG5d99BH8QsikmxpdIAKSZk=",
-  "auth_time": 1727682759,
-  "idp": "testidp-oidc",
-  "helseid://claims/identity/pid": "06828399789",
-  "helseid://claims/identity/security_level": "4",
-  "helseid://claims/identity/pid_pseudonym": "PGzVzvP2JvlXV++OJSJAQG5d99BH8QsikmxpdIAKSZk=",
-  "helseid://claims/hpr/hpr_number": "565505933",
-  "name": "KVART GREVLING",
-  "given_name": "KVART",
-  "middle_name": "",
-  "family_name": "GREVLING",
-  "helseid://claims/client/amr": "rsa_private_key",
-  "helseid://claims/client/client_name": "FOLKEHELSEINSTITUTTET - Fhi.Grunndata.OppslagWeb2",
-  "sid": "95A2A60C8666134DF13DB445E0A3BE47",
-  "jti": "01C64ECEAE30E1CF639BEC9F5C9B11EF"
-}
-```
+## Proof header
 
-## Proof
+The proof is a JWT that consists of the following parts:
 
+Header:
 ```json
 {
   "alg": "PS256",
@@ -162,7 +71,9 @@ JWT Body:
   }
 }
 ```
+The important part about the header is the `jwk` value which contains the public key that is used to verify that this is a legigimate proof together with the signature of the JWT (proof) itself. Note that the thumbprint of this has to match the `jtk` value in the access token.
 
+Body:
 ```json
 {
   "jti": "206589d4-cc29-46e5-97bd-fe087b6cd5c6",
@@ -173,5 +84,51 @@ JWT Body:
 }
 ```
 
+The body contains a unique value (jti), which HTTP method is being used (htm), the URL (htu), a timestamp (iat), and a hash of the access token (ath). The hash ties the proof to the access token.
 
-With DPoP, a client will have a public and private key (from your HelseID configuration) which it uses to sign a JWT. This JWT will also include a timestamp, a unique identified, the URL of the API endpoint, and the HTTP method. 
+With DPoP, a client will have public/private key-pair from the HelseID configuration, where the private key is used to sign JWTs. This JWT will also include a timestamp, a unique identifier, the URL of the API endpoint, and the HTTP method.
+
+# How to use DPoP
+To use DPoP, you must upgrade to the latest version of Fhi.HelseId. APIs will automatically start accepting DPoP tokens, but clients will have to be configured to use DPoP tokens. Client should use the Fhi.ClientCredentials package for integrating with applications. Since switching from Bearer to DPoP is a breaking change for clients, this can be controlled by setting `UseDpop` to `true` in appsettings:
+
+```json
+"ClientCredentialsConfiguration": {
+  "Apis": [
+    {
+      "Name": "IGrunndataClient",
+      "Url": "https://localhost:5001",
+      "Scope": "fhi:grunndata.personoppslagapi/sysvak",
+      "UseDpop": true
+    }
+  ],
+  "clientName": "...",
+  ...
+```
+
+## APIs
+APIs will automatically accept DPoP tokens by default as long as the Fhi.HelseId packages are updated. However, to be compliant with the NHN security profile, the flag `RequireDPoPTokens` must be set to true to make the API only accept DPoP tokens. We have set this flag to false by default to ensure a smooth transition to DPoP tokens. When you know that all your clients are using DPoP instead of Bearer access tokens, the `RequireDPoPTokens` can be set to `true`. A warning will be logged for each application startup until this flag is set to true to warn about the security requirement of using DPoP tokens.
+
+Configurable properties in appsettings:
+```json
+  "HelseIdApiKonfigurasjon": {
+    ...
+    "RequireDPoPTokens": false,
+    "AllowDPoPTokens": true // true by default
+  }
+```
+
+## Web
+Web applications (that have a user login) can start using DPoP tokens by setting `UseDPoPTokens` to `true` in appsettings. This is not enabled by default as many web applications forward their tokens to underlying APIs. 
+
+```json
+"HelseIdWebKonfigurasjon": {
+  "UseDPoPTokens": true,
+  "Apis": [
+    ...
+  ]
+},
+```
+
+## Note about token forwarding
+
+Token forwarding is not a pattern we would encourage as each application should have unique tokens between them to ensure proper access control. Some services are still forwarding tokens and we are therefore providing tools for making it easy to use DPoP in those scenarios. Web applications (with a user login) should forward tokens automatically as they are part of the built-in part of Fhi.HelseId.Web access token forwarding. If other mechanisms are built outside of this, those implementations must set a new DPoP proof value on the forwarded HTTP requests. See the class [DPoPAuthorizationHeaderSetter](https://github.com/FHIDev/fhi.helseid/blob/4bd0c62da436a6597e7843d02851699f3f13f2b2/Fhi.HelseId.Web/AuthorizationHeaderSetter.cs#L23) for an example of how this can be done.
