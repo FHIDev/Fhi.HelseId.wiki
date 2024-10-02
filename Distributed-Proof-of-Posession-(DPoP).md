@@ -1,5 +1,5 @@
 # What is DPoP
-DPoP (Distributed Proof of Posession) is an addition to the OAuth specification ([RFC9449](https://datatracker.ietf.org/doc/html/rfc9449)) that mitigates the risk of an attacker obtaining an access token to access your APIs. It is a requirement in the NHN security profile.
+DPoP (Distributed Proof of Posession) is an addition to the OAuth specification ([RFC9449](https://datatracker.ietf.org/doc/html/rfc9449)) that mitigates the risk of an attacker obtaining an access token to access your APIs. It is a requirement in the [NHN security profile](https://utviklerportal.nhn.no/informasjonstjenester/helseid/protokoller-og-sikkerhetsprofil/sikkerhetsprofil/docs/sikkerhetsprofil_no_nbmd/).
 
 # TL;DR summary (what you must know)
 - DPoP is a new type of access tokens that replaces Bearer tokens
