@@ -8,6 +8,11 @@ DPoP (Distributed Proof of Posession) is an addition to the OAuth specification 
 - We will have to transition from Bearer to DPoP tokens
 - You can control the DPoP behavior with bool-flags in appsettings
 
+# TL;DR - what you must do
+- Upgrade to latest version of Fhi.HelseId.Web and Api to support DPoP tokens
+- Upgrade to version 2.x of [Fhi.ClientCredentials](https://github.com/FHIDev/Fhi.ClientCredentials/) (see [readme](https://github.com/FHIDev/Fhi.ClientCredentials/?tab=readme-ov-file#whats-new-in-20) for how-to)
+- Configure DPoP behavior in appsettings, set "RequireDPoPTokens" to true when all your clients use DPoP tokens
+
 # How to use DPoP
 To use DPoP, you must upgrade to the latest version of Fhi.HelseId. APIs will automatically start accepting DPoP tokens, but clients will have to be configured to use DPoP tokens. Client should use the Fhi.ClientCredentials package for integrating with applications. Since switching from Bearer to DPoP is a breaking change for clients, this can be controlled by setting `UseDpop` to `true` in appsettings:
 
