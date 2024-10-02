@@ -8,6 +8,51 @@ DPoP (Distributed Proof of Posession) is an addition to the OAuth specification 
 - We will have to transition from Bearer to DPoP tokens
 - You can control the DPoP behavior with bool-flags in appsettings
 
+# How to use DPoP
+To use DPoP, you must upgrade to the latest version of Fhi.HelseId. APIs will automatically start accepting DPoP tokens, but clients will have to be configured to use DPoP tokens. Client should use the Fhi.ClientCredentials package for integrating with applications. Since switching from Bearer to DPoP is a breaking change for clients, this can be controlled by setting `UseDpop` to `true` in appsettings:
+
+```json
+"ClientCredentialsConfiguration": {
+  "Apis": [
+    {
+      "Name": "IGrunndataClient",
+      "Url": "https://localhost:5001",
+      "Scope": "fhi:grunndata.personoppslagapi/sysvak",
+      "UseDpop": true
+    }
+  ],
+  "clientName": "...",
+  ...
+```
+
+## APIs
+APIs will automatically accept DPoP tokens by default as long as the Fhi.HelseId packages are updated. However, to be compliant with the NHN security profile, the flag `RequireDPoPTokens` must be set to true to make the API only accept DPoP tokens. We have set this flag to false by default to ensure a smooth transition to DPoP tokens. When you know that all your clients are using DPoP instead of Bearer access tokens, the `RequireDPoPTokens` can be set to `true`. A warning will be logged for each application startup until this flag is set to true to warn about the security requirement of using DPoP tokens.
+
+Configurable properties in appsettings:
+```json
+  "HelseIdApiKonfigurasjon": {
+    ...
+    "RequireDPoPTokens": false,
+    "AllowDPoPTokens": true // true by default
+  }
+```
+
+## Web
+Web applications (that have a user login) can start using DPoP tokens by setting `UseDPoPTokens` to `true` in appsettings. This is not enabled by default as many web applications forward their tokens to underlying APIs. 
+
+```json
+"HelseIdWebKonfigurasjon": {
+  "UseDPoPTokens": true,
+  "Apis": [
+    ...
+  ]
+},
+```
+
+## Note about token forwarding
+
+Token forwarding is not a pattern we would encourage as each application should have unique tokens between them to ensure proper access control. Some services are still forwarding tokens and we are therefore providing tools for making it easy to use DPoP in those scenarios. Web applications (with a user login) should forward tokens automatically as they are part of the built-in part of Fhi.HelseId.Web access token forwarding. If other mechanisms are built outside of this, those implementations must set a new DPoP proof value on the forwarded HTTP requests. See the class [DPoPAuthorizationHeaderSetter](https://github.com/FHIDev/fhi.helseid/blob/4bd0c62da436a6597e7843d02851699f3f13f2b2/Fhi.HelseId.Web/AuthorizationHeaderSetter.cs#L23) for an example of how this can be done.
+
 # How does it work
 In short, DPoP authentication tokens have an associated proof. The proof will change on each request and is signed using a private key by the client. The public key is attached to the proof and is used to verify that the proof is valid. An API will not accept the same proof more than one time.
 
@@ -87,48 +132,3 @@ Body:
 The body contains a unique value (jti), which HTTP method is being used (htm), the URL (htu), a timestamp (iat), and a hash of the access token (ath). The hash ties the proof to the access token.
 
 With DPoP, a client will have public/private key-pair from the HelseID configuration, where the private key is used to sign JWTs. This JWT will also include a timestamp, a unique identifier, the URL of the API endpoint, and the HTTP method.
-
-# How to use DPoP
-To use DPoP, you must upgrade to the latest version of Fhi.HelseId. APIs will automatically start accepting DPoP tokens, but clients will have to be configured to use DPoP tokens. Client should use the Fhi.ClientCredentials package for integrating with applications. Since switching from Bearer to DPoP is a breaking change for clients, this can be controlled by setting `UseDpop` to `true` in appsettings:
-
-```json
-"ClientCredentialsConfiguration": {
-  "Apis": [
-    {
-      "Name": "IGrunndataClient",
-      "Url": "https://localhost:5001",
-      "Scope": "fhi:grunndata.personoppslagapi/sysvak",
-      "UseDpop": true
-    }
-  ],
-  "clientName": "...",
-  ...
-```
-
-## APIs
-APIs will automatically accept DPoP tokens by default as long as the Fhi.HelseId packages are updated. However, to be compliant with the NHN security profile, the flag `RequireDPoPTokens` must be set to true to make the API only accept DPoP tokens. We have set this flag to false by default to ensure a smooth transition to DPoP tokens. When you know that all your clients are using DPoP instead of Bearer access tokens, the `RequireDPoPTokens` can be set to `true`. A warning will be logged for each application startup until this flag is set to true to warn about the security requirement of using DPoP tokens.
-
-Configurable properties in appsettings:
-```json
-  "HelseIdApiKonfigurasjon": {
-    ...
-    "RequireDPoPTokens": false,
-    "AllowDPoPTokens": true // true by default
-  }
-```
-
-## Web
-Web applications (that have a user login) can start using DPoP tokens by setting `UseDPoPTokens` to `true` in appsettings. This is not enabled by default as many web applications forward their tokens to underlying APIs. 
-
-```json
-"HelseIdWebKonfigurasjon": {
-  "UseDPoPTokens": true,
-  "Apis": [
-    ...
-  ]
-},
-```
-
-## Note about token forwarding
-
-Token forwarding is not a pattern we would encourage as each application should have unique tokens between them to ensure proper access control. Some services are still forwarding tokens and we are therefore providing tools for making it easy to use DPoP in those scenarios. Web applications (with a user login) should forward tokens automatically as they are part of the built-in part of Fhi.HelseId.Web access token forwarding. If other mechanisms are built outside of this, those implementations must set a new DPoP proof value on the forwarded HTTP requests. See the class [DPoPAuthorizationHeaderSetter](https://github.com/FHIDev/fhi.helseid/blob/4bd0c62da436a6597e7843d02851699f3f13f2b2/Fhi.HelseId.Web/AuthorizationHeaderSetter.cs#L23) for an example of how this can be done.
