@@ -6,6 +6,7 @@ Fhi.HelseId is set of packages giving full integration to NHN HelseId for authen
 
 Fhi.HelseId can be used for both Web backend, with full front-end support, for a Web Api and for background processes (worker processes) using machine tokens.
 
+See [background information](BackgroundInformation) for more information on how the system works.
 
 ## The different primary packages
 

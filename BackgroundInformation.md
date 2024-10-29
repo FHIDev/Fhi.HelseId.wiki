@@ -28,20 +28,20 @@ The package has trace logging in multiple places, to be turned on/off through th
 
 1. The user access the front end
 2. Front end calls backend
-3. Backend used the Fhi.HelseId component, triggered through the call event to call up to STS HelseId to start an authentication
+3. Backend used the Fhi.HelseId.Web component, triggered through the call event to call up to STS HelseId to start an authentication
 4. The login box appears. Normally a selection first of different possible providers are given, once the user have selected this, the appropriate login box is opened
 5. The user enters his/hers credentials
 6. Control is returned to the STS, which check the credentials.  If the are not passed the user is informed, and 4-6 is repeated
 7. Once the user is accepted, the identity token and a code is sent back to the Fhi.HelseId component in the backend.  The identity token will include a Hpr number, if the user has a such.
-8. The Fhi.HelseId will start using the code to get an access token.  This is repeated automatically to get refreshes.
+8. The Fhi.HelseId.Web will start using the code to get an access token.  This is repeated automatically to get refreshes.
 9. The Web backend starts a call to the respective Web Api using the access token it was given
-10. The Web Api uses its own Fhi.HelseId to verify the access token towards the STS.
+10. The Web Api uses its own Fhi.HelseId.Api to verify the access token.
 
 ## Details of the handshake with STS HelseId
 
 ![](images/2.png)
 
-After the identity-token and code has been received, the Fhi.HelseId will, **if** configured to do so though - this is **optional**, call the Hpr register (7b) to get the data for the given Hpr number of the user, and verify that against the configured requirements for the application.
+After the identity-token and code has been received, the Fhi.HelseId will, **if** configured to do so though - this is **optional**, call the Hpr register (7b) to get the authorization data for the given Hpr number of the user, and verify that against the configured requirements for the application.
 
 # Backend for frontend
 
@@ -56,7 +56,7 @@ The backend will get two tokens, an identity-token (marked red) and an access to
 There are 3 built-in policies:
 * You must be authenticated
 * You must have an Hpr-number
-* You must be in an approved category 
+* You must be in an approved Hpr category 
 
 Policy 2 og 3 can be turned off using one of the feature flags in the configuration
 
