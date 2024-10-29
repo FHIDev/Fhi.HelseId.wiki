@@ -2,23 +2,10 @@
 
 ## Introduction
 
-Fhi.HelseId is set of packages giving full integration to NHN HelseId for authentication and authorization.
+Fhi.HelseId is set of packages giving full integration to NHN HelseId for authentication and authorization based on OAuth.
 
 Fhi.HelseId can be used for both Web backend, with full front-end support, for a Web Api and for background processes (worker processes) using machine tokens.
 
-## Changes in version 6.0
-
-### Upgrading
-
-Version 6 introduces new packages to replace the older ones.
-If you're upgrading you need to do some changes in your code.
-
-See [Upgrade to version 6.0](UpgradeToVersion6) for more information.
-
-### Swagger logins in development  :star:
-
-You can now have login to HelseId directly in Swagger, using the [Swagger package](https://www.nuget.org/packages/Fhi.HelseId.Swagger).
-For details, see [the readme here](https://github.com/FHIDev/fhi.helseid/tree/master/Fhi.HelseId.Swagger)
 
 ## The different primary packages
 
@@ -66,3 +53,33 @@ See [Setup API as a client](SetupClientCredentials) for how to set up Machine-to
 See [Setup Refit for HelseId](SetupHelseIdRefit) for how to set up authenticated outgoing API calls using [Refit](https://github.com/reactiveui/refit).
 
 See [Setup Refit for ClientCredentials](SetupClientCredentialsRefit) for how to set up authenticated outgoing API calls using [Refit](https://github.com/reactiveui/refit) in a Machine-to-Machine scenario.
+
+## Miscellaneous bits and pieces
+
+### Secret types
+
+See how to use [different secret types](Handling-of-various-secret-types).
+
+Default is set up to use the Jwk key set in the configuration file.
+
+### DPoP
+
+See the what and how of [DPoP](Demonstrating-Proof-of-Posession-(DPoP).
+
+### Swagger logins in development  :star:
+
+You can now have login to HelseId directly in Swagger, using the [Swagger package](https://www.nuget.org/packages/Fhi.HelseId.Swagger).
+For details, see [the readme here](https://github.com/FHIDev/fhi.helseid/tree/master/Fhi.HelseId.Swagger)
+
+### Upgrading from pre-version 6
+
+Version 6 introduces new packages to replace the older ones.
+If you're upgrading you need to do some changes in your code.
+
+See [Upgrade to version 6.0](UpgradeToVersion6) for more information.
+
+### Other providers
+
+The packages were originally written for using with Nhn HelseId, but they can also be used with other providers.
+
+Soon to come:  IDPorten.
