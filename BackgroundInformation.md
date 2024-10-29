@@ -82,7 +82,7 @@ The approval list is a part of the configuration
 
 The package can be used both for the Web Backend and for any API.  It has two seperate parts for each of these.  The setup changes for each are shown below as Web and Api respectively.
 
-## Web backend
+## Web backend  (Note:  This is older information, see link list in the main page for up-to-date information)
 
 ### Changes to Web part:  Startup class, Configure method
 
