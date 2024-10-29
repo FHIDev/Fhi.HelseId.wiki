@@ -207,3 +207,13 @@ Note that the `àpplicationUrl` should be set to a port number of your choosing 
 Ensure this profile is chosen in the dropdown in Visual Studio. It will then be stored as the active profile in the `csproj.user` file.
 
 In VS go to the Configuration manager (either from the context menu in the solution explorer or from the dropdown in the toolbar) and set both the backend and frontend as startup projects, using the Multiple Startup projects options.
+
+## Demo application
+
+You can see a [demo application here](https://github.com/FHIDev/fhi.helseid.demo/tree/main/MyWebApp).
+
+This demo application consist of an Angular frontend and a backend.  There is no external API calls from this demo.
+
+## Add outgoing API calls
+
+**TBD**

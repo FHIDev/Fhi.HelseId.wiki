@@ -1,10 +1,9 @@
 HelseID supports the following types of secrets: 
-* Shared Secret (password)
 * Json Web Key
-* RSA Key in XML Format
+* 
 * Enterprise Certificates
 
-The default secret type in Fhi.HelseId is a Shared Secret. To use this you just register the secret in the ClientSecret setting.
+The default secret type in Fhi.HelseId is a Jwk Secret. To use this you just register the secret in the ClientSecret setting.
 
 ## Using other secret types
 HelseID recommends using other secret types than Shared Secret and requires this for applications handling sensitive data.
@@ -30,9 +29,6 @@ If you are using the Nhn HelseId Selvbetjening, and generates a key file, you ca
 
 2. Place the config file in a a known folder, root works fine, and set the ClientSecret to the name of the file.
 
-### RSA Key in XML Format
-These secrets are handled the same way as JWK's, but the text file contains the signing key as xml instead of json. Use the HelseIdRsaXmlSecretHandler type instead of the `HelseIdJwkSecretHandler`. 
-
 ### Enterprise Certificates
 Using an enterprise certificate as a secret imposes some requirements on your application. First you need a valid (test) enterprise certificate. These are issued by Buypass or Commfides. It is possible that your organization already have certificates that you can use. Second, the enterprise certificate must be stored in the Certificate Store on the computer that runs the application. Make sure the process that runs the application can access the private key of the certificate. Third, the organization id from the certificate must be registered as a secret in HelseID. This is an advantage of using enterprise certificates, since your organization id is a static value you don't have to update the secret in HelseID each time you replace your certificate. 
 
@@ -42,9 +38,6 @@ The secret for an enterprise certificate is split in two parts. The first is the
 Finally you must register that the application uses the HelseIdEnterpriseCertificateSecretHandler to handle secrets:
 
 `services.AddHelseIdWebAuthentication(_demoHelseIdConfiguration, _redirectPagesConfiguration, _hprConfiguration, _whitelist, new HelseIdEnterpriseCertificateSecretHandler());`
-
-### Shared Secret
-If you don't specify a secret handler we default to the `HelseIdSharedSecretHandler`.
 
 ### Custom secret types
 If you have specific needs for handling secrets that are not supported by the above you can implement the `IHelseIdSecretHandler `on your own. The interface exposes one method: `void AddSecretConfiguration(IHelseIdWebKonfigurasjon configAuth, OpenIdConnectOptions options)` that you must implement.
