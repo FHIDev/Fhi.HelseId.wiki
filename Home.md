@@ -59,6 +59,8 @@ See [Setup WebBackend](SetupWebBackend) for how to set up a Web Backend, with Au
 
 See [Setup Webbackend with Blazor](SetupWebBackendBlazor) for how to set up a Web Backend with Blazor.
 
+See [Setup Client Credentials flow](SetupClientCredentials) for Machine-to-machine authenticated calls.
+
 See [Setup Api](SetupApi) for how to set up a Web Api for incoming requests.
 
 See [Setup API as a client](SetupClientCredentials) for how to set up a client credentials setup for use in APIs or standalone services to call other APIs.
