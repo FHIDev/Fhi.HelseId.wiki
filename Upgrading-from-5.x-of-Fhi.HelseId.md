@@ -1,6 +1,6 @@
 # Upgrade to version 6.0
 
-Version 6 introduces new packages to replace the older ones. This means there is no version 6.x and newer of the Fhi.HelseId nuget package.
+In Version 6 we decided to split the Fhi.HelseId package in two packages. This means there is no version 6.x and newer of the Fhi.HelseId nuget package.
 If you're upgrading you need to do some changes in your code, and most of this should be adjusting namespaces.
 In most cases you will delete more than you add, but you need to be aware of the changes.
 
