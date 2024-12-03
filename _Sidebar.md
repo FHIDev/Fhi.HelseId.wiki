@@ -1,4 +1,6 @@
 # Consepts
 
+- [Authentication scheme](/Consepts/Authentication-scheme)
+
 # Packages
-- [Overview](https://github.com/FHIDev/Fhi.HelseId/wiki/Packages/Fhi-HelseId-packages#overview-of-packages)
+- [Overview](/Packages/Fhi-HelseId-packages)
