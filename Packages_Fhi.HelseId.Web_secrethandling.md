@@ -1,3 +1,4 @@
+# Client secret
 HelseID supports the following types of secrets: 
 * Json Web Key
 * 
