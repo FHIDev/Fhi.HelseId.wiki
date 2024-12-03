@@ -1,4 +1,4 @@
 # Consepts
 
 # Packages
-- [Overview](Fhi-HelseId-packages.md)
+- [Overview](https://github.com/FHIDev/Fhi.HelseId/wiki/Fhi-HelseId-packages#overview-of-packages)
