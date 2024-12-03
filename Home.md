@@ -1,7 +1,7 @@
 # Introduction
 Fhi.HelseId is set of .NET libraries  giving full integration to [NHN HelseId](https://www.nhn.no/tjenester/helseid/hva-er-helseid), a the OpenId Connect provider for authentication and authorization.
 
-![](/images/HelseId_overview.png)
+![](images/HelseId_overview.png)
 
 ## Goal and vision
 
