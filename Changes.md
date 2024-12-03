@@ -1,7 +1,7 @@
+# Major changes
 
 
-
-### Upgrading from pre-version 6
+## Upgrading from pre-version 6
 
 Version 6 introduces new packages to replace the older ones.
 If you're upgrading you need to do some changes in your code.
