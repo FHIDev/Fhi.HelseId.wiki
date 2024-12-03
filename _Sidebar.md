@@ -1,6 +1,7 @@
 # Consepts
 
-- [Authentication scheme](/Consepts/Authentication-scheme)
+- [Authentication scheme](Consepts_Authentication-scheme)
 
 # Packages
-- [Overview](/Packages/Fhi-HelseId-packages)
+- [Overview](Packages_Overview)
+- [HelseId Web](Packages_Fhi.HelseId.Web)
