@@ -33,7 +33,7 @@
             
         };
         var testConfiguration = appsettingsConfig.BuildInMemoryConfiguration();
-        // Use testframeork application factory to override configurations and services
+        // Use testframework application factory to override configurations and services
         var appFactory = new TestWebApplicationFactory(testConfiguration, services =>
         {
             ..   
