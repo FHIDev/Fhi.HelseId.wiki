@@ -5,5 +5,5 @@ Fhi.HelseId is set of .NET libraries  giving full integration to [NHN HelseId](h
 
 ## Goal and vision
 
-The goal of HelseId packages is to ensure that FHIs product implement secure authentication and authorization mechanisms. FHI HelseId should always be upto date on the latest security mechanisms supported from NHN HelseId 
+The goal of HelseId packages is to ensure that FHIs product implement secure authentication and authorization mechanisms. FHI HelseId should always be up to date on the latest security mechanisms supported from NHN HelseId 
 
