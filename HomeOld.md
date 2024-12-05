@@ -1,36 +1,10 @@
-# Welcome to the Fhi.Helseid wiki
+# Getting started
 
 ## Introduction
-
-The Fhi.HelseId components give full integration to NHN HelseId for authentication and authorization, to be used by Web Backends and APIs.  
-
-See [Overview](Overview)
-
-Since it uses the Authorization Code grant flow, with the Backend-For-Frontend pattern, it handles SPA's with backends.
-
-It is build on Microsoft.OpenIdConnect and IdentityServer components.
-
-It has a series of extension methods you can use.
-
-It is simple to expand using your own policies if the built-ins are not enough.
-
-There are entry points in the functions for expansions.
-
-It is configurable.
-
-In the [step-by-step guide](step-by-step-guide) you'll find skeleton code for your own integration of this component.
-
-## Where to find the component
-
-The component can be found on [nuget](https://www.nuget.org/packages/Fhi.HelseId)..
 
 ## How to use the component
 
 The component should be added to both the Web backend, and the  to any APIs of your own that the backend uses,a dn which you want to protect with an access token.
-
-###  Detailed usage instructions
-
-Here you can find a detailed [step-by-step guide](step-by-step-guide)
 
 ## Short overview of usage
 
@@ -40,13 +14,6 @@ The user authenticates using one of the HelseId providers, it can be Bank-Id, Ba
 
 The component also can access the HPR register, using the Hpr number for a user, and then check if the person is within any given HPR category.  The component can be configured  to allow for a set of HPR categories.
 
-### Authorization flow
-
-The component uses Authorization Code grant flow.  
-
-The backend handles all tokens, and provides an encrypted cookie for the frontend. No token is present with the client SPA. 
-
-The flow is automatically handled, and a protection middleware for all files and api endpoints is included.
 
 ### Logging
 
