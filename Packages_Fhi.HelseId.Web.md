@@ -16,8 +16,10 @@ The authorization middleware contains a set of authorization policies that can b
 ### Authorization policies
 Policies defines a set of requirements that must be met for access to be granted. Policies define what needs to be checked on the incomming requests before executing the endpoint. 
 
-- *Authenticated*: Require authenticated user. Denys requests that does not have authenticated user
-- *HidOrApi*: Checks the [security level](https://utviklerportal.nhn.no/informasjonstjenester/helseid/bruksmoenstre-og-eksempelkode/bruk-av-helseid/docs/teknisk-referanse/claims_nb_nomd/) accepted 
-- *HprNummer*:
-- *GodkjentHprKategoriPolicy*:
-- *NoAuthorization*:
+|Policy                     | Description                                       |
+|-------------------------  |---------------------------------------------------|
+|Authenticated              | Require authenticated user. Denys requests that does not have authenticated user
+|HidOrApi                   | Checks the [security level](https://utviklerportal.nhn.no/informasjonstjenester/helseid/bruksmoenstre-og-eksempelkode/bruk-av-helseid/docs/ teknisk-referanse/claims_nb_nomd/) accepted |
+|HprNummer                  | If *RequireHprNumber* is true the HprAuthorizationRequirement checks if the user has an Hpr Number. *Note: IncludeHprNumber must be set to get Hprnumber in id_token*|
+|GodkjentHprKategoriPolicy  | If **  |
+|NoAuthorization            | This is for development only. *AuthUse* property is set to false will not require authentication and authorization|
