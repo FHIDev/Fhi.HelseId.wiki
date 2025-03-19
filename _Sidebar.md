@@ -4,6 +4,7 @@
 
 <details>
   <summary><b>Consepts</b></summary>
+
 - [NHN explanation of consepts](https://selvbetjening.test.nhn.no/docs#onboarding-guide)
 - [Authentication scheme](Consepts_Authentication-scheme)
 - [Client](Consepts_client)
